@@ -17,6 +17,8 @@
 >   reinicia depois). O `fabric:recipe_sync` agora sai logo antes desse pacote (handler Netty),
 >   e não no `PlayerJoinEvent`; isso cobre também o `/minecraft:reload`.
 > - NeoForge: sem mudança de comportamento (`neoforge:recipe_content` no join).
+> - `hidden-recipes` no `config.yml`: receitas que não vão para o JEI (Fabric e NeoForge), por
+>   chave exata ou prefixo com `*`. Padrão: `backpacksplus:upgrade_used_*`. O servidor não muda.
 > - Mensagem de join desligada por padrão; configurável em `config.yml` (MiniMessage).
 > - Versões `3.0.0-minedokers.N`, jars nos [Releases](https://github.com/gabriel193/JEIRecipeBridge/releases).
 

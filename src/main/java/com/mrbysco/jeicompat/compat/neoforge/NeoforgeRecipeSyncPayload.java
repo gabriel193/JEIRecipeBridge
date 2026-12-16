@@ -1,5 +1,6 @@
 package com.mrbysco.jeicompat.compat.neoforge;
 
+import com.mrbysco.jeicompat.RecipeFilter;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.RegistryFriendlyByteBuf;
 import net.minecraft.network.codec.ByteBufCodecs;
@@ -32,7 +33,7 @@ public record NeoforgeRecipeSyncPayload(
 		if (recipeTypeSet.isEmpty()) {
 			return new NeoforgeRecipeSyncPayload(recipeTypeSet, List.of());
 		} else {
-			var recipeSubset = recipes.values().stream().filter(h -> recipeTypeSet.contains(h.value().getType())).toList();
+			var recipeSubset = recipes.values().stream().filter(h -> recipeTypeSet.contains(h.value().getType()) && !RecipeFilter.isHidden(h)).toList();
 			return new NeoforgeRecipeSyncPayload(recipeTypeSet, recipeSubset);
 		}
 	}

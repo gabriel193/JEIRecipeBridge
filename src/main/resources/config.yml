@@ -2,3 +2,12 @@
 # Desligada por padrao. Formato MiniMessage: https://docs.papermc.io/adventure/minimessage/format
 show-sync-message: false
 sync-message: "<gold>JEI: receitas do servidor sincronizadas.</gold>"
+
+# Receitas que NAO sao enviadas ao JEI (Fabric e NeoForge). So somem da lista do cliente:
+# continuam existindo e funcionando no servidor.
+# Formato: "namespace:caminho" (exato) ou "namespace:prefixo*" (todas que comecam com o prefixo).
+# O * so vale no fim. Sem namespace, vale "minecraft:".
+# Padrao: esconde as melhorias do BackPacks+ que aceitam mochila ja usada (aparecem no JEI
+# como "cabeca de jogador"); a variante com a mochila anterior continua aparecendo.
+hidden-recipes:
+  - "backpacksplus:upgrade_used_*"

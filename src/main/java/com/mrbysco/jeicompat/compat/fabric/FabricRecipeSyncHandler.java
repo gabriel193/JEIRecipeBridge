@@ -1,6 +1,7 @@
 package com.mrbysco.jeicompat.compat.fabric;
 
 import com.mrbysco.jeicompat.JEIRecipeBridgePlugin;
+import com.mrbysco.jeicompat.RecipeFilter;
 import io.netty.buffer.Unpooled;
 import io.netty.channel.Channel;
 import io.netty.channel.ChannelDuplexHandler;
@@ -86,6 +87,9 @@ public final class FabricRecipeSyncHandler extends ChannelDuplexHandler {
 		RecipeMap recipeMap = server.getRecipeManager().recipes;
 		Map<RecipeSerializer<?>, List<RecipeHolder<?>>> bySerializer = new LinkedHashMap<>();
 		for (RecipeHolder<?> holder : recipeMap.values()) {
+			if (RecipeFilter.isHidden(holder)) {
+				continue;
+			}
 			RecipeSerializer<?> serializer = holder.value().getSerializer();
 			Identifier serializerId = BuiltInRegistries.RECIPE_SERIALIZER.getKey(serializer);
 			if (serializerId != null && supportedSerializers.contains(serializerId)) {

@@ -16,6 +16,8 @@ public final class JEIRecipeBridgePlugin extends JavaPlugin {
 	public void onEnable() {
 		Plugin = this;
 		saveDefaultConfig();
+		RecipeFilter.load(getConfig().getStringList("hidden-recipes"));
+		LOGGER.info("Hiding {} recipe pattern(s) from JEI: {}", RecipeFilter.size(), getConfig().getStringList("hidden-recipes"));
 
 		RecipeHandler recipeHandler = new RecipeHandler(this);
 		getServer().getPluginManager().registerEvents(recipeHandler, this);
