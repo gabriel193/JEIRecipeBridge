@@ -1,1 +1,4 @@
+# Mensagem enviada ao jogador depois que as receitas do servidor sao enviadas ao JEI.
+# Desligada por padrao. Formato MiniMessage: https://docs.papermc.io/adventure/minimessage/format
 show-sync-message: false
+sync-message: "<gold>JEI: receitas do servidor sincronizadas.</gold>"
